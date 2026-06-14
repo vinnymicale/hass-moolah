@@ -93,6 +93,28 @@ async def test_get_summary_sends_bearer_and_returns_json():
 
 
 @pytest.mark.asyncio
+async def test_get_net_worth_sends_forecast_param():
+    session = FakeSession(FakeResponse(200, {"forecast": [{"date": "2027-06-14", "net": 99}]}))
+    client = MoolahClient("http://host:3000", "tok", session)
+
+    data = await client.get_net_worth(12)
+
+    assert data == {"forecast": [{"date": "2027-06-14", "net": 99}]}
+    assert session.last_url == "http://host:3000/api/v1/net-worth"
+    assert session.last_params == {"forecast": 12}
+
+
+@pytest.mark.asyncio
+async def test_get_net_worth_includes_timezone_when_given():
+    session = FakeSession(FakeResponse(200, {}))
+    client = MoolahClient("http://host:3000", "tok", session)
+
+    await client.get_net_worth(6, "America/New_York")
+
+    assert session.last_params == {"forecast": 6, "tz": "America/New_York"}
+
+
+@pytest.mark.asyncio
 async def test_base_url_trailing_slash_is_normalised():
     session = FakeSession(FakeResponse(200, {}))
     client = MoolahClient("http://host:3000/", "tok", session)

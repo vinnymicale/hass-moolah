@@ -44,6 +44,14 @@ def _upcoming_total(data: dict[str, Any]) -> float:
     return round(total, 2)
 
 
+def _forecast_net(data: dict[str, Any]) -> float | None:
+    """Projected net worth at the end of the forecast horizon."""
+    forecast = data.get("forecast") or []
+    if not forecast:
+        return None
+    return forecast[-1].get("net")
+
+
 def _upcoming_bills_total(data: dict[str, Any]) -> float:
     """Sum of just the expenses coming due in the window (positive number)."""
     total = sum(
@@ -81,6 +89,15 @@ SENSORS: tuple[MoolahSensorDescription, ...] = (
         device_class=SensorDeviceClass.MONETARY,
         state_class=SensorStateClass.TOTAL,
         value_fn=lambda d: d.get("netWorth", {}).get("liabilities"),
+    ),
+    MoolahSensorDescription(
+        key="net_worth_forecast",
+        name="Net worth (projected)",
+        icon="mdi:chart-line-variant",
+        native_unit_of_measurement=CURRENCY,
+        device_class=SensorDeviceClass.MONETARY,
+        state_class=SensorStateClass.TOTAL,
+        value_fn=_forecast_net,
     ),
     MoolahSensorDescription(
         key="safe_to_transfer",
@@ -188,4 +205,6 @@ class MoolahSensor(CoordinatorEntity[MoolahCoordinator], SensorEntity):
             attrs["month"] = data.get("budget", {}).get("month")
         if self.entity_description.key.startswith("upcoming"):
             attrs["items"] = data.get("upcoming", [])
+        if self.entity_description.key == "net_worth_forecast":
+            attrs["points"] = data.get("forecast", [])
         return attrs or None
