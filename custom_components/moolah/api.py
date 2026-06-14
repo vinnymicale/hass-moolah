@@ -7,7 +7,7 @@ from typing import Any
 
 import aiohttp
 
-from .const import SUMMARY_PATH
+from .const import NET_WORTH_PATH, SUMMARY_PATH
 
 
 class MoolahApiError(Exception):
@@ -47,6 +47,15 @@ class MoolahClient:
         """Headline figures: net worth, safe-to-transfer, budget, upcoming bills."""
         params = {"tz": timezone} if timezone else None
         return await self._get(SUMMARY_PATH, params)
+
+    async def get_net_worth(
+        self, forecast_months: int, timezone: str | None = None
+    ) -> dict[str, Any]:
+        """Current net worth plus a month-by-month projection forecast_months out."""
+        params: dict[str, Any] = {"forecast": forecast_months}
+        if timezone:
+            params["tz"] = timezone
+        return await self._get(NET_WORTH_PATH, params)
 
     async def async_validate(self, timezone: str | None = None) -> dict[str, Any]:
         """Fetch once during setup to confirm the URL and key both work."""
