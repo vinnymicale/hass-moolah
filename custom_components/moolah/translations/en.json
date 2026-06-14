@@ -1,0 +1,26 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Moolah",
+        "description": "Enter the URL of your Moolah instance and an API key. Generate a key in Moolah under Settings → Read-only API access.",
+        "data": {
+          "base_url": "Moolah URL",
+          "api_key": "API key",
+          "timezone": "Time zone (optional)"
+        },
+        "data_description": {
+          "base_url": "For example http://192.168.1.50:3000",
+          "timezone": "IANA name such as America/New_York. Anchors “today” for budget and upcoming bills; defaults to UTC."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach Moolah at that URL. Check the address and that the server is running.",
+      "invalid_auth": "Moolah rejected that API key. Generate a new one and try again."
+    },
+    "abort": {
+      "already_configured": "This Moolah instance is already set up."
+    }
+  }
+}

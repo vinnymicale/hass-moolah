@@ -1,0 +1,12 @@
+{
+  "domain": "moolah",
+  "name": "Moolah",
+  "codeowners": ["@vinnymicale"],
+  "config_flow": true,
+  "documentation": "https://github.com/vinnymicale/hass-moolah",
+  "integration_type": "service",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/vinnymicale/hass-moolah/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
