@@ -1,6 +1,6 @@
 # Moolah for Home Assistant
 
-A custom integration that pulls headline figures from a self-hosted [Moolah](https://github.com/vinnymicale/moolah) instance into Home Assistant as sensors: net worth, assets, liabilities, a 12-month net-worth projection, safe-to-transfer, current-month budget, and upcoming bills.
+A custom integration that pulls headline figures from a self-hosted [Moolah](https://github.com/vinnymicale/moolah) instance into Home Assistant as sensors: net worth, assets, liabilities, a 12-month net-worth projection, current-month budget, and upcoming bills.
 
 It talks to Moolah's read-only `/api/v1` over your local network using a per-user API key, so nothing leaves your network and no financial data is written back.
 
@@ -41,7 +41,6 @@ The integration validates the URL and key during setup, then creates the sensors
 | Assets | Total of accounts counted as assets |
 | Liabilities | Total of accounts counted as liabilities |
 | Net worth (projected) | Net worth projected 12 months out from recurring income and expenses |
-| Safe to transfer | Moolah's safe-to-transfer figure (0 when not applicable) |
 | Budget limit | Current-month total budget |
 | Budget spent | Current-month spend |
 | Budget remaining | Limit minus spent |

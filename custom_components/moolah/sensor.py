@@ -100,15 +100,6 @@ SENSORS: tuple[MoolahSensorDescription, ...] = (
         value_fn=_forecast_net,
     ),
     MoolahSensorDescription(
-        key="safe_to_transfer",
-        name="Safe to transfer",
-        icon="mdi:bank-transfer",
-        native_unit_of_measurement=CURRENCY,
-        device_class=SensorDeviceClass.MONETARY,
-        state_class=SensorStateClass.TOTAL,
-        value_fn=lambda d: d.get("safeToTransfer"),
-    ),
-    MoolahSensorDescription(
         key="budget_limit",
         name="Budget limit",
         icon="mdi:chart-pie",

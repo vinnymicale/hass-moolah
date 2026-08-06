@@ -12,8 +12,8 @@ CONF_TIMEZONE = "timezone"
 # share one coordinator request, so a 5-minute poll leaves plenty of headroom.
 DEFAULT_SCAN_INTERVAL = timedelta(minutes=5)
 
-# Endpoints the coordinator polls. /summary bundles net worth, safe-to-transfer,
-# budget, and upcoming bills; /net-worth adds the forward-looking projection.
+# Endpoints the coordinator polls. /summary bundles net worth, budget, and
+# upcoming bills; /net-worth adds the forward-looking projection.
 SUMMARY_PATH = "/api/v1/summary"
 NET_WORTH_PATH = "/api/v1/net-worth"
 

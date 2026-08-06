@@ -44,7 +44,7 @@ class MoolahClient:
             raise MoolahApiError(f"Could not reach Moolah at {url}: {err}") from err
 
     async def get_summary(self, timezone: str | None = None) -> dict[str, Any]:
-        """Headline figures: net worth, safe-to-transfer, budget, upcoming bills."""
+        """Headline figures: net worth, budget, upcoming bills."""
         params = {"tz": timezone} if timezone else None
         return await self._get(SUMMARY_PATH, params)
 
